@@ -399,6 +399,18 @@
     margin-top: 14px; line-height: 2;
   }
   .privacy-note a { color: var(--wood); text-decoration: underline; }
+.privacy-box { background: #fffdf8; border: 1.5px solid rgba(122,92,62,0.35); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; text-align: left; }
+.privacy-details summary { font-family: 'Zen Maru Gothic', serif; font-size: 0.98rem; letter-spacing: 0.08em; color: var(--ink); cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.privacy-details summary::-webkit-details-marker { display: none; }
+.privacy-details summary::after { content: '▾'; margin-left: auto; color: var(--wood); font-size: 0.85rem; }
+.privacy-details[open ] summary::after { content: '▴'; }
+.privacy-open-hint { font-size: 0.72rem; color: var(--ink-lt); letter-spacing: 0.05em; }
+.privacy-body { font-size: 0.84rem; line-height: 1.95; color: var(--ink-lt); margin-top: 12px; }
+.privacy-body p { margin: 0 0 8px; }
+.privacy-body ol { margin: 0 0 8px; padding-left: 1.3em; }
+.privacy-body li { margin-bottom: 4px; }
+.privacy-agree { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(122,92,62,0.3); cursor: pointer; font-family: 'Zen Maru Gothic', serif; font-size: 0.95rem; letter-spacing: 0.06em; color: var(--ink); }
+.privacy-agree input { width: 19px; height: 19px; margin-top: 2px; flex: none; accent-color: var(--moss); cursor: pointer; }
 
   /* ── SIDEBAR ── */
   .sidebar { position: sticky; top: 140px; }
@@ -602,13 +614,47 @@
   ]
 }
 </script>
+
+<style id="nav-dropdown-css">
+/* ドクター紹介プルダウン（中身はスタッフ紹介のみ・大きめで見やすく） */
+.nav-dropdown { position: relative; }
+.nav-dropdown-menu {
+  position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #fffdf8; border: 1.5px solid rgba(122,92,62,0.35); border-radius: 14px;
+  box-shadow: 0 18px 38px rgba(46,42,36,0.24);
+  padding: 6px;
+  opacity: 0; visibility: hidden; transition: opacity .22s, transform .22s, visibility .22s;
+  z-index: 300;
+}
+.nav-dropdown-menu::before {
+  content: ''; position: absolute; top: -8px; left: 50%;
+  width: 13px; height: 13px; transform: translateX(-50%) rotate(45deg);
+  background: #fffdf8; border-left: 1.5px solid rgba(122,92,62,0.35); border-top: 1.5px solid rgba(122,92,62,0.35);
+}
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(4px);
+}
+.nav-dropdown-menu a {
+  display: flex; align-items: center;
+  color: var(--ink) !important; padding: 9px 14px; border-radius: 9px;
+  white-space: nowrap; font-size: 1.02rem; letter-spacing: 0.08em;
+}
+.nav-dropdown-menu a:hover { background: var(--moss); color: #ffffff !important; }
+.nav-caret { font-size: 0.7em; opacity: 0.75; margin-left: 4px; }
+/* 波線の切り抜きは nav 本体ではなく背面レイヤー(nav::before)に移し、プルダウンが波線で見切れないようにする */
+nav { clip-path: none !important; background-color: transparent !important; background-image: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-color: rgba(74,94,58,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); clip-path: polygon(0% 0px, 0.00% 128.0px, 0.52% 131.1px, 1.04% 133.7px, 1.56% 135.4px, 2.08% 136.0px, 2.60% 135.4px, 3.12% 133.7px, 3.65% 131.1px, 4.17% 128.0px, 4.69% 124.9px, 5.21% 122.3px, 5.73% 120.6px, 6.25% 120.0px, 6.77% 120.6px, 7.29% 122.3px, 7.81% 124.9px, 8.33% 128.0px, 8.85% 131.1px, 9.38% 133.7px, 9.90% 135.4px, 10.42% 136.0px, 10.94% 135.4px, 11.46% 133.7px, 11.98% 131.1px, 12.50% 128.0px, 13.02% 124.9px, 13.54% 122.3px, 14.06% 120.6px, 14.58% 120.0px, 15.10% 120.6px, 15.62% 122.3px, 16.15% 124.9px, 16.67% 128.0px, 17.19% 131.1px, 17.71% 133.7px, 18.23% 135.4px, 18.75% 136.0px, 19.27% 135.4px, 19.79% 133.7px, 20.31% 131.1px, 20.83% 128.0px, 21.35% 124.9px, 21.88% 122.3px, 22.40% 120.6px, 22.92% 120.0px, 23.44% 120.6px, 23.96% 122.3px, 24.48% 124.9px, 25.00% 128.0px, 25.52% 131.1px, 26.04% 133.7px, 26.56% 135.4px, 27.08% 136.0px, 27.60% 135.4px, 28.12% 133.7px, 28.65% 131.1px, 29.17% 128.0px, 29.69% 124.9px, 30.21% 122.3px, 30.73% 120.6px, 31.25% 120.0px, 31.77% 120.6px, 32.29% 122.3px, 32.81% 124.9px, 33.33% 128.0px, 33.85% 131.1px, 34.38% 133.7px, 34.90% 135.4px, 35.42% 136.0px, 35.94% 135.4px, 36.46% 133.7px, 36.98% 131.1px, 37.50% 128.0px, 38.02% 124.9px, 38.54% 122.3px, 39.06% 120.6px, 39.58% 120.0px, 40.10% 120.6px, 40.62% 122.3px, 41.15% 124.9px, 41.67% 128.0px, 42.19% 131.1px, 42.71% 133.7px, 43.23% 135.4px, 43.75% 136.0px, 44.27% 135.4px, 44.79% 133.7px, 45.31% 131.1px, 45.83% 128.0px, 46.35% 124.9px, 46.88% 122.3px, 47.40% 120.6px, 47.92% 120.0px, 48.44% 120.6px, 48.96% 122.3px, 49.48% 124.9px, 50.00% 128.0px, 50.52% 131.1px, 51.04% 133.7px, 51.56% 135.4px, 52.08% 136.0px, 52.60% 135.4px, 53.12% 133.7px, 53.65% 131.1px, 54.17% 128.0px, 54.69% 124.9px, 55.21% 122.3px, 55.73% 120.6px, 56.25% 120.0px, 56.77% 120.6px, 57.29% 122.3px, 57.81% 124.9px, 58.33% 128.0px, 58.85% 131.1px, 59.38% 133.7px, 59.90% 135.4px, 60.42% 136.0px, 60.94% 135.4px, 61.46% 133.7px, 61.98% 131.1px, 62.50% 128.0px, 63.02% 124.9px, 63.54% 122.3px, 64.06% 120.6px, 64.58% 120.0px, 65.10% 120.6px, 65.62% 122.3px, 66.15% 124.9px, 66.67% 128.0px, 67.19% 131.1px, 67.71% 133.7px, 68.23% 135.4px, 68.75% 136.0px, 69.27% 135.4px, 69.79% 133.7px, 70.31% 131.1px, 70.83% 128.0px, 71.35% 124.9px, 71.88% 122.3px, 72.40% 120.6px, 72.92% 120.0px, 73.44% 120.6px, 73.96% 122.3px, 74.48% 124.9px, 75.00% 128.0px, 75.52% 131.1px, 76.04% 133.7px, 76.56% 135.4px, 77.08% 136.0px, 77.60% 135.4px, 78.12% 133.7px, 78.65% 131.1px, 79.17% 128.0px, 79.69% 124.9px, 80.21% 122.3px, 80.73% 120.6px, 81.25% 120.0px, 81.77% 120.6px, 82.29% 122.3px, 82.81% 124.9px, 83.33% 128.0px, 83.85% 131.1px, 84.38% 133.7px, 84.90% 135.4px, 85.42% 136.0px, 85.94% 135.4px, 86.46% 133.7px, 86.98% 131.1px, 87.50% 128.0px, 88.02% 124.9px, 88.54% 122.3px, 89.06% 120.6px, 89.58% 120.0px, 90.10% 120.6px, 90.62% 122.3px, 91.15% 124.9px, 91.67% 128.0px, 92.19% 131.1px, 92.71% 133.7px, 93.23% 135.4px, 93.75% 136.0px, 94.27% 135.4px, 94.79% 133.7px, 95.31% 131.1px, 95.83% 128.0px, 96.35% 124.9px, 96.88% 122.3px, 97.40% 120.6px, 97.92% 120.0px, 98.44% 120.6px, 98.96% 122.3px, 99.48% 124.9px, 100.00% 128.0px, 100% 0px); }
+</style>
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+
 
 <!-- NAV -->
 <nav>
 <div class="nav-inner">
-  <a href="home.html" class="nav-logo">
+  <a href="index.html" class="nav-logo">
     <div class="nav-logo-mark" style="background:rgba(74,94,58,0.75); width:64px; height:64px; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,0.85); box-sizing:border-box;">
       <img src="data:image/png;base64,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" width="179" height="168" alt="手賀の歯ロゴ" style="width:64px;height:64px;object-fit:contain;display:block;border-radius:14px;">
     </div>
@@ -618,13 +664,12 @@
     </div>
   </a>
   <ul class="nav-links">
-    <li><a href="home.html">ホーム</a></li>
-    <li><a href="home.html#news">お知らせ</a></li>
-    <li><a href="home.html#doctor">ドクター紹介</a></li>
-    <li><a href="home.html#treatment">診療内容</a></li>
-    <li><a href="home.html#access">アクセス</a></li>
+    <li><a href="index.html">ホーム</a></li>
+    <li><a href="index.html#news">お知らせ</a></li>
+    <li><a href="treatment.html">診療内容</a></li>
+    <li class="nav-dropdown"><a href="index.html#doctor">ドクター紹介<span class="nav-caret">▾</span></a><div class="nav-dropdown-menu"><a href="staff.html">スタッフ紹介</a></div></li>
+    <li><a href="index.html#access">アクセス</a></li>
     <li><a href="#" class="active">ご予約</a></li>
-    <li><a href="liff-reservation.html">LINE予約</a></li>
   </ul>
   <button class="hamburger" onclick="toggleMenu()" aria-label="メニューを開く">
     <span></span><span></span><span></span>
@@ -632,13 +677,13 @@
 </div><!-- /nav-inner -->
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="home.html" onclick="toggleMenu()">ホーム</a>
-  <a href="home.html#news" onclick="toggleMenu()">お知らせ</a>
-  <a href="home.html#doctor" onclick="toggleMenu()">ドクター紹介</a>
-  <a href="home.html#treatment" onclick="toggleMenu()">診療内容</a>
-  <a href="home.html#access" onclick="toggleMenu()">アクセス</a>
+  <a href="index.html" onclick="toggleMenu()">ホーム</a>
+  <a href="index.html#news" onclick="toggleMenu()">お知らせ</a>
+  <a href="treatment.html" onclick="toggleMenu()">診療内容</a>
+  <a href="index.html#doctor" onclick="toggleMenu()">ドクター紹介</a>
+  <a href="staff.html" onclick="toggleMenu()">スタッフ紹介</a>
+  <a href="index.html#access" onclick="toggleMenu()">アクセス</a>
   <a href="#" onclick="toggleMenu()">ご予約</a>
-  <a href="liff-reservation.html" onclick="toggleMenu()">LINE予約</a>
 </div>
 
 <!-- PAGE HERO -->
@@ -655,8 +700,8 @@
   <!-- LEFT: FORM -->
   <div>
 
-    <!-- STEP 0: 診療内容 -->
-    <div id="step0">
+    <!-- SECTION 0: 診療内容（1ページ表示） -->
+    <div id="step0" style="scroll-margin-top:150px;">
       <div class="section-heading" style="margin-bottom:24px;">診療内容</div>
 
       <div class="form-group">
@@ -686,13 +731,10 @@
         </div>
       </div>
 
-      <button class="btn-submit" onclick="goStep1FromStep0()">
-        次へ：日時を選ぶ →
-      </button>
     </div>
 
-    <!-- STEP 1: DATE & TIME -->
-    <div id="step1" style="display:none;">
+    <!-- SECTION 1: DATE & TIME（1ページ表示） -->
+    <div id="step1" style="margin-top:56px; scroll-margin-top:150px;">
       <!-- CALENDAR -->
       <div class="cal-section">
         <p class="section-heading">ご希望の日程</p>
@@ -719,16 +761,10 @@
         </div>
       </div>
 
-      <div style="display:flex;gap:12px;align-items:center;">
-        <button onclick="goStep0()" style="padding:16px 24px;border:1.5px solid var(--linen-dk);border-radius:999px;background:#fff;color:var(--ink-lt);font-family:'M PLUS Rounded 1c',sans-serif;font-size:0.88rem;cursor:pointer;white-space:nowrap;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--moss)'" onmouseout="this.style.borderColor='var(--linen-dk)'">← 戻る</button>
-        <button class="btn-submit" id="toStep2Btn" onclick="goStep2()" disabled>
-          次へ：お客様情報の入力 →
-        </button>
-      </div>
     </div>
 
-    <!-- STEP 2: FORM -->
-    <div id="step2" style="display:none;">
+    <!-- SECTION 2: FORM（1ページ表示） -->
+    <div id="step2" style="margin-top:56px; scroll-margin-top:150px;">
       <div class="section-heading" style="margin-bottom:24px;">お客様情報</div>
 
       <!-- 患者番号（再診患者向け） -->
@@ -808,37 +844,46 @@
         <textarea class="form-textarea" id="fmsg" placeholder="気になる症状やご要望がございましたら、お気軽にお書きください。"></textarea>
       </div>
 
-      <div class="privacy-note" style="margin-bottom:16px;">
-        <a href="#">プライバシーポリシー</a>に同意の上、送信してください。
+      <div class="privacy-box">
+        <details class="privacy-details">
+          <summary>個人情報の取り扱いについて<span class="privacy-open-hint">タップで全文を表示</span></summary>
+          <div class="privacy-body">
+            <p>当院では、ご予約フォームにご入力いただいた個人情報を、以下の範囲で利用いたします。</p>
+            <ol>
+              <li>取得する情報：お名前、フリガナ、生年月日、電話番号、メールアドレス、住所、診察券番号、ご希望の診療内容、お問い合わせ内容（症状に関する記載を含みます）</li>
+              <li>利用目的：ご予約の受付・管理およびご連絡のため、診療のご案内のため</li>
+              <li>第三者への提供：法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません</li>
+              <li>開示・訂正等：ご本人から開示・訂正・利用停止のご請求があった場合は、ご本人確認のうえ対応いたします</li>
+            </ol>
+            <p>お問い合わせ窓口：手賀の歯ファミリークリニック</p>
+          </div>
+        </details>
+        <label class="privacy-agree">
+          <input type="checkbox" id="fprivacy">
+          <span>個人情報の取り扱いに同意します<span class="badge badge-req">必須</span></span>
+        </label>
       </div>
 
-      <div style="display:flex;gap:12px;align-items:center;">
-        <button onclick="goStep1()" style="padding:16px 24px;border:1.5px solid var(--linen-dk);border-radius:999px;background:#fff;color:var(--ink-lt);font-family:'M PLUS Rounded 1c',sans-serif;font-size:0.88rem;cursor:pointer;white-space:nowrap;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--moss)'" onmouseout="this.style.borderColor='var(--linen-dk)'">← 戻る</button>
-        <button class="btn-submit" onclick="submitForm()">予約を確定する →</button>
-      </div>
+      <button class="btn-submit" onclick="submitForm()">予約を確定する →</button>
     </div>
   </div>
 
   <!-- RIGHT: SIDEBAR -->
   <div class="sidebar">
     <div class="sidebar-card">
-      <h3>ステップ</h3>
+      <h3>入力項目</h3>
       <div class="steps-vertical">
-        <div class="step-v active" id="step0-ind">
-          <span class="step-num">1</span>診療内容を選ぶ
-        </div>
+        <a class="step-v" href="#step0" style="text-decoration:none;">
+          <span class="step-num">1</span>診療内容
+        </a>
         <div class="step-v-line"></div>
-        <div class="step-v" id="step1-ind">
-          <span class="step-num">2</span>日時を選ぶ
-        </div>
+        <a class="step-v" href="#step1" style="text-decoration:none;">
+          <span class="step-num">2</span>日程・時間帯
+        </a>
         <div class="step-v-line"></div>
-        <div class="step-v" id="step2-ind">
-          <span class="step-num">3</span>情報を入力
-        </div>
-        <div class="step-v-line"></div>
-        <div class="step-v" id="step3-ind">
-          <span class="step-num">4</span>送信完了
-        </div>
+        <a class="step-v" href="#step2" style="text-decoration:none;">
+          <span class="step-num">3</span>お客様情報
+        </a>
       </div>
     </div>
     <div class="sidebar-card">
@@ -851,9 +896,9 @@
       <div style="font-size:0.9rem;letter-spacing:0.1em;color:var(--wood);margin-bottom:2px;">お電話でも承ります</div>
       <a href="tel:0471000000" class="phone-num">04-7100-XXXX</a>
       <div style="font-size:0.9rem;color:var(--ink-lt);">
-        月〜金 9:00–18:00<br>
-        土 9:00–13:00<br>
-        ※水曜午後・日祝 休診
+        火〜土 9:00–12:30／13:30–18:00<br>
+        ※月・日・祝 休診<br>
+        最終受付 17:30
       </div>
     </div>
   </div>
@@ -872,7 +917,7 @@
     <h2>ご予約を受け付けました</h2>
     <p>ご予約いただきありがとうございます。<br>確認のご連絡を差し上げます。</p>
     <div class="success-detail" id="successDetail"></div>
-    <button class="btn-back" onclick="location.href='home.html'">トップページへ戻る</button>
+    <button class="btn-back" onclick="location.href='index.html'">トップページへ戻る</button>
   </div>
 </div>
 
@@ -894,7 +939,7 @@ var selTime = null;
 var curYear, curMonth;
 
 // ── CLOSED DAYS: 0=Sun, 3=Wed(PM only handled in slots), 6=Sat(PM only) ──
-var closedDays = [0]; // Sunday always closed
+var closedDays = [0, 1]; // Sunday and Monday closed
 
 // ── INIT ──
 (function() {
@@ -939,7 +984,7 @@ function getBirthdayISO() {
 
 function isClosedDay(date) {
   var d = date.getDay();
-  return d === 0; // Sunday
+  return d === 0 || d === 1; // Sunday and Monday
 }
 
 function renderCalendar() {
@@ -1010,13 +1055,10 @@ function selectDate(date) {
   checkStep1();
 }
 
-// Time slots per day-of-week
-// Wed=3: morning only; Sat=6: morning only
+// Time slots: Tue-Sat, morning 9:00-12:30 and afternoon 13:30-18:00 (all days)
 function getSlots(date) {
-  var dow = date.getDay();
-  var morning = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30'];
-  var afternoon = ['14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
-  if (dow === 3 || dow === 6) return morning; // Wed & Sat: morning only
+  var morning = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00'];
+  var afternoon = ['13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
   return morning.concat(afternoon);
 }
 
@@ -1087,7 +1129,7 @@ function renderTimeSlots() {
 
   slots.forEach(function(label) {
     var startMin = timeToMinutes(label);
-    var sessionEnd = (startMin < 13 * 60) ? 13 * 60 : 18 * 60; // 午前は13:00まで、午後は18:00まで
+    var sessionEnd = (startMin < 13 * 60) ? (12 * 60 + 30) : 18 * 60; // 午前は12:30まで、午後は18:00まで
     var endMin = startMin + duration;
     var withinSession = endMin <= sessionEnd;
     var chair = withinSession ? findAvailableChair(dateISO, startMin, duration, chairOrder) : null;
@@ -1124,7 +1166,7 @@ function selectTime(label) {
 }
 
 function checkStep1() {
-  document.getElementById('toStep2Btn').disabled = !(selDate && selTime);
+  // 1ページ表示のため「次へ」ボタンはなし。日時が未選択の場合は送信時に案内する
 }
 
 function updateSidebar() {
@@ -1147,41 +1189,9 @@ function updateSidebar() {
     '<div class="sel-item"><span class="sel-label">診療内容</span><span class="sel-val">' + treat + '</span></div>';
 }
 
-function goStep1FromStep0() {
-  document.getElementById('step0').style.display = 'none';
-  document.getElementById('step1').style.display = 'block';
-  document.getElementById('step0-ind').classList.remove('active');
-  document.getElementById('step0-ind').classList.add('done');
-  document.getElementById('step1-ind').classList.add('active');
-  renderTimeSlots(); // 所要時間が変わっている可能性があるため再描画
-  updateSidebar();
-  window.scrollTo({top: 0, behavior:'smooth'});
-}
-
-function goStep0() {
-  document.getElementById('step1').style.display = 'none';
-  document.getElementById('step0').style.display = 'block';
-  document.getElementById('step1-ind').classList.remove('active');
-  document.getElementById('step0-ind').classList.remove('done');
-  document.getElementById('step0-ind').classList.add('active');
-}
-
-function goStep2() {
-  document.getElementById('step1').style.display = 'none';
-  document.getElementById('step2').style.display = 'block';
-  document.getElementById('step1-ind').classList.remove('active');
-  document.getElementById('step1-ind').classList.add('done');
-  document.getElementById('step2-ind').classList.add('active');
-  updateSidebar();
-  window.scrollTo({top: 0, behavior:'smooth'});
-}
-
-function goStep1() {
-  document.getElementById('step2').style.display = 'none';
-  document.getElementById('step1').style.display = 'block';
-  document.getElementById('step2-ind').classList.remove('active');
-  document.getElementById('step1-ind').classList.remove('done');
-  document.getElementById('step1-ind').classList.add('active');
+function scrollToSection(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 var TREATMENT_MAP = {
@@ -1203,6 +1213,11 @@ function onPatientNumChange() {
 }
 
 function submitForm() {
+  if (!selDate || !selTime) {
+    alert('ご希望の日付と時間帯をお選びください。');
+    scrollToSection('step1');
+    return;
+  }
   var patientNum = (document.getElementById('fpatientnum').value || '').trim().toUpperCase();
   var isReturning = patientNum.length > 0;
   var lastName    = document.getElementById('flastname').value.trim();
@@ -1227,6 +1242,11 @@ function submitForm() {
     alert('生年月日を選択してください。');
     return;
   }
+  if (!document.getElementById('fprivacy').checked) {
+    alert('個人情報の取り扱いへの同意が必要です。\n「個人情報の取り扱いに同意します」にチェックを入れてください。');
+    document.getElementById('fprivacy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   var msg     = document.getElementById('fmsg').value.trim();
   var visit   = document.querySelector('input[name="visit"]:checked').value;
   var formTx  = document.getElementById('ftreatment').value;
@@ -1240,7 +1260,7 @@ function submitForm() {
   var chair = findAvailableChair(dateISO, startMin, duration, getPreferredChairOrder(formTx));
   if (chair === null) {
     alert('大変申し訳ございません。ちょうど今、その時間帯が埋まってしまいました。お手数ですが、別の時間帯をお選びください。');
-    goStep1();
+    scrollToSection('step1');
     renderTimeSlots();
     return;
   }
@@ -1308,10 +1328,6 @@ function submitForm() {
     '👤 ' + name + ' 様（' + visit + '）<br>' +
     '🦷 ' + treat;
 
-  document.getElementById('step2-ind').classList.remove('active');
-  document.getElementById('step2-ind').classList.add('done');
-  document.getElementById('step3-ind').classList.add('active');
-
   document.getElementById('successOverlay').classList.add('show');
 }
 
@@ -1321,7 +1337,10 @@ function toggleMenu() {
 
 // Update sidebar when radio changes
 document.addEventListener('change', function(e) {
-  if (e.target.name === 'visit' || e.target.id === 'ftreatment') updateSidebar();
+  if (e.target.name === 'visit' || e.target.id === 'ftreatment') {
+    updateSidebar();
+    if (selDate) renderTimeSlots();
+  }
 });
 
 // ── NAV: 下スクロールで隠す、上スクロールで表示 ──
@@ -1366,6 +1385,13 @@ document.addEventListener('change', function(e) {
     }
   }, { passive: true });
 })();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('input, select, textarea, button.btn-submit').forEach(function(el){ el.disabled = true; el.style.opacity = '.45'; el.style.pointerEvents = 'none'; });
+});
+function submitForm(){ return false; }
 </script>
 </body>
 </html>
