@@ -2250,7 +2250,11 @@ function toggleMenu() {
 /* スマホ版：ドクター紹介下の波線のすき間に白い帯が出ないよう、植物の背景を波の裏まで伸ばす */
 @media (max-width:768px){
 .doctor-bottom-wave-bg{display:none}
-.treatment-top-plants-overlap{margin-top:-11px !important;padding-top:11px !important;z-index:1 !important;background-color:#f5f1e6}
+/* 水色の背景を植物の背景より前面に置き、波線を3px重ねて継ぎ目の細い線を防ぐ */
+#doctor{z-index:2 !important}
+.doctor-bottom-wave{margin-top:-3px}
+.doctor-bottom-wave .doctor-top-scallop{height:14px !important;margin-top:0 !important;clip-path:none !important;transform:none !important;-webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 97%,transparent 100%) 0 3px/8.3334% 11px repeat-x,linear-gradient(#000,#000) 0 0/100% 3.5px no-repeat;mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 97%,transparent 100%) 0 3px/8.3334% 11px repeat-x,linear-gradient(#000,#000) 0 0/100% 3.5px no-repeat}
+.treatment-top-plants-overlap{margin-top:-14px !important;padding-top:14px !important;z-index:1 !important;background-color:#f5f1e6}
 }
 </style></body>
 </html>
