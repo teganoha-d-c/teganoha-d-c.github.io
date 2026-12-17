@@ -2256,5 +2256,17 @@ function toggleMenu() {
 .doctor-bottom-wave .doctor-top-scallop{height:14px !important;margin-top:0 !important;clip-path:none !important;transform:none !important;-webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 97%,transparent 100%) 0 3px/8.3334% 11px repeat-x,linear-gradient(#000,#000) 0 0/100% 3.5px no-repeat;mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 97%,transparent 100%) 0 3px/8.3334% 11px repeat-x,linear-gradient(#000,#000) 0 0/100% 3.5px no-repeat}
 .treatment-top-plants-overlap{margin-top:-14px !important;padding-top:14px !important;z-index:1 !important;background-color:#f5f1e6}
 }
+</style><style id="treatment-mobile-2col-20261217">
+/* スマホ版：診療内容はアイコンと名称だけを2列で表示（カード全体が詳細へのリンク） */
+@media (max-width:768px){
+.treatment-grid{grid-template-columns:1fr 1fr !important;gap:14px !important}
+.treatment-card{position:relative;padding:22px 8px 20px !important;background:#e8e8e8;justify-content:center}
+.treatment-card:nth-child(4n+1),.treatment-card:nth-child(4n){background:#c5d96a}
+.treatment-card:nth-child(4n+2),.treatment-card:nth-child(4n+3){background:#e8e8e8}
+.treatment-card-body>div:first-child{flex-direction:column;gap:12px !important;padding-bottom:0 !important;border-bottom:none !important}
+.treatment-card h3{margin:0 !important;padding:0 !important;font-size:1.08rem;letter-spacing:.06em;text-align:center;line-height:1.5}
+.treatment-card p{display:none}
+.treatment-card .treatment-more{position:absolute;inset:0;margin:0;padding:0;border:none;border-radius:16px;font-size:0;z-index:2}
+}
 </style></body>
 </html>
