@@ -749,9 +749,11 @@ function toggleMenu(){ document.getElementById("mobileMenu").classList.toggle("o
 <style id="menu-shape-20261217">
 /* ── メニューの形（全ページ共通） ── */
 /* PC版プルダウン：角のない半透明の白いパネル、区切り線、右端に細い矢印 */
-.nav-dropdown-menu{top:calc(100% - 4px) !important;left:14px !important;transform:translateY(-6px) !important;min-width:230px;padding:0 !important;background:rgba(255,255,255,0.88) !important;border:none !important;border-radius:0 !important;box-shadow:0 6px 18px rgba(46,42,36,0.12) !important}
+.nav-dropdown-menu{top:calc(100% + 2px) !important;left:14px !important;transform:translateY(-6px) !important;min-width:230px;padding:0 !important;background:rgba(255,255,255,0.88) !important;border:none !important;border-radius:0 !important;box-shadow:0 6px 18px rgba(46,42,36,0.12) !important}
 .nav-dropdown-menu::before{top:-6px !important;left:-14px !important;width:calc(100% + 14px) !important;height:6px !important;transform:none !important;background:transparent !important;border:none !important}
 .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{transform:translateY(0) !important}
+/* 開いているあいだ「ドクター紹介」のアンダー線を出したままにし、ボックスの上辺と重ねる */
+.nav-dropdown:hover > a::after,.nav-dropdown:focus-within > a::after{width:100% !important}
 .nav-dropdown-menu a{justify-content:space-between;gap:28px;padding:15px 18px 15px 22px !important;border-radius:0 !important;border-bottom:1px solid rgba(122,92,62,0.2);color:#4a453c !important;font-size:1rem !important}
 .nav-dropdown-menu a:last-child{border-bottom:none}
 .nav-dropdown-menu a::after,.nav-dropdown-menu a:hover::after{position:static !important;flex:none;width:18px !important;height:7px !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 7'%3E%3Cpath d='M0 6.4h17L11.2 1' fill='none' stroke='%234a453c' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat !important;transition:transform .2s !important}
