@@ -1084,5 +1084,18 @@ nav:has(+ .mobile-menu.open) .hamburger span:nth-child(3){transform:translateY(-
 </style><style id="treat-top-white-20261218">
 /* 見出し〜6つのボタンの背景を白に */
 body,.page-hero,.treat-main{background:#ffffff}
+</style><style id="treat-index-color-20261218">
+/* 上部の6つのボタン：ホームの診療カードと同じ若草色とグレー（並び順も同じ） */
+.treat-index a{border:none;padding-top:16px;padding-bottom:16px}
+.treat-index .treat-index-num{color:#5a4630}
+.treat-index a:nth-child(odd){background:#c5d96a}
+.treat-index a:nth-child(even){background:#e8e8e8}
+.treat-index a:nth-child(odd):hover{background:#b8cc55}
+.treat-index a:nth-child(even):hover{background:#dadada}
+@media (max-width:768px){
+.treat-index a{padding-top:14px;padding-bottom:14px}
+.treat-index a:nth-child(4n+1),.treat-index a:nth-child(4n){background:#c5d96a}
+.treat-index a:nth-child(4n+2),.treat-index a:nth-child(4n+3){background:#e8e8e8}
+}
 </style></body>
 </html>
