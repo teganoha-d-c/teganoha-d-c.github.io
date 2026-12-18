@@ -665,7 +665,7 @@ nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-ev
   <ul class="nav-links">
     <li><a href="index.html">ホーム</a></li>
     <li><a href="index.html#news">お知らせ</a></li>
-    <li><a href="treatment.html" class="active">診療内容</a></li>
+    <li class="nav-dropdown"><a href="treatment.html" class="active">診療内容<span class="nav-caret">▾</span></a><div class="nav-dropdown-menu"><a href="treatment.html#general" onclick="this.blur()">一般歯科</a><a href="treatment.html#prevention" onclick="this.blur()">予防歯科</a><a href="treatment.html#aesthetic" onclick="this.blur()">審美歯科</a><a href="treatment.html#kids" onclick="this.blur()">小児歯科</a><a href="treatment.html#denture" onclick="this.blur()">入れ歯・補綴</a><a href="treatment.html#ortho" onclick="this.blur()">矯正相談</a></div></li>
     <li class="nav-dropdown"><a href="index.html#doctor">ドクター紹介<span class="nav-caret">▾</span></a><div class="nav-dropdown-menu"><a href="staff.html">スタッフ紹介</a></div></li>
     <li><a href="index.html#access">アクセス</a></li>
     <li><a href="reservation.html">ご予約</a></li>
@@ -678,7 +678,8 @@ nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-ev
 <div class="mobile-menu" id="mobileMenu">
   <a href="index.html" onclick="toggleMenu()">ホーム</a>
   <a href="index.html#news" onclick="toggleMenu()">お知らせ</a>
-  <a href="treatment.html" onclick="toggleMenu()">診療内容</a>
+  <button type="button" class="mm-parent" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">診療内容</button>
+  <div class="mm-sub"><a href="treatment.html#general" onclick="toggleMenu()">一般歯科</a><a href="treatment.html#prevention" onclick="toggleMenu()">予防歯科</a><a href="treatment.html#aesthetic" onclick="toggleMenu()">審美歯科</a><a href="treatment.html#kids" onclick="toggleMenu()">小児歯科</a><a href="treatment.html#denture" onclick="toggleMenu()">入れ歯・補綴</a><a href="treatment.html#ortho" onclick="toggleMenu()">矯正相談</a></div>
   <button type="button" class="mm-parent" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">ドクター紹介</button>
   <div class="mm-sub"><a href="staff.html" onclick="toggleMenu()">スタッフ紹介</a></div>
   <a href="index.html#access" onclick="toggleMenu()">アクセス</a>
