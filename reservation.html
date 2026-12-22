@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ご予約｜手賀の歯ファミリークリニック（千葉県我孫子市の歯医者・歯科医院）</title>
-<meta name="description" content="千葉県我孫子市緑の歯医者「手賀の歯ファミリークリニック」のオンライン予約ページ。初診・再診、ご希望の日時をWEBから簡単にご予約いただけます。LINE予約にも対応。">
+<meta name="description" content="千葉県我孫子市緑の歯医者「手賀の歯ファミリークリニック」のオンライン予約ページ。初診・再診、ご希望の日時をWEBから簡単にご予約いただけます。">
 <link rel="canonical" href="https://teganoha-d-c.github.io/reservation.html">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -699,6 +699,7 @@ nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-ev
   <p class="page-hero-label">Reservation</p>
   <h1 class="page-hero-title">ご予約</h1>
   <p style="font-size:0.82rem; color:var(--ink-lt); letter-spacing:0.04em; margin-top:-4px;">千葉県我孫子市緑の歯医者「手賀の歯ファミリークリニック」のオンライン予約フォーム</p>
+  <p style="max-width:620px;margin:18px auto 0;padding:12px 20px;background:#fff6d6;border:1px solid #e3cf8a;border-radius:12px;font-size:.95rem;line-height:1.7;color:#4a453c;">ただいま開院準備中のため、ご予約の受付はまだ始めていません。</p>
 </div>
 
 <!-- MAIN -->
@@ -900,8 +901,8 @@ nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-ev
       </div>
     </div>
     <div class="phone-card">
-      <div style="font-size:0.9rem;letter-spacing:0.1em;color:var(--wood);margin-bottom:2px;">お電話でも承ります</div>
-      <span class="phone-num">04-7100-XXXX</span>
+      <div style="font-size:0.9rem;letter-spacing:0.1em;color:var(--wood);margin-bottom:2px;">お電話でのお問い合わせ・ご予約</div>
+      <span class="phone-num">準備中</span>
       <div style="font-size:0.9rem;color:var(--ink-lt);">
         火〜土 9:00–12:30／13:30–18:00<br>
         ※月・日・祝 休診<br>
@@ -932,7 +933,7 @@ nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-ev
 <footer>
   <p class="footer-logo">手賀の歯ファミリークリニック</p>
   <p>tega-no-ha family clinic</p>
-  <p>〒270-1153 千葉県我孫子市緑１丁目１１−３６ 松本ビル1階 &nbsp;|&nbsp; <span>04-7100-XXXX</span></p>
+  <p>〒270-1153 千葉県我孫子市緑１丁目１１−３６ 松本ビル1階 &nbsp;|&nbsp; <span>TEL 準備中</span></p>
   <p style="margin-top: 24px; font-size: 0.68rem; opacity: 0.4;">© 2026 手賀の歯ファミリークリニック All rights reserved.</p>
 </footer>
 
@@ -1439,5 +1440,14 @@ nav:has(+ .mobile-menu.open) .hamburger span:nth-child(3){transform:translateY(-
 .mobile-menu .mm-sub a:last-child{border-bottom:none !important}
 .mobile-menu .mm-sub a::after{border-color:#64764f}
 .mobile-menu .mm-sub a:hover,.mobile-menu .mm-sub a:active{background:#d3dfbd}
-</style></body>
+</style><!-- ▼開院準備中の表示（正式公開のときに、この▼から▲までを全ページから削除） -->
+<style id="prep-notice">
+.prep-notice{position:fixed;left:0;right:0;bottom:0;z-index:998;margin:0;padding:8px 16px;background:#fff6d6;border-top:1px solid #e3cf8a;color:#4a453c;font-family:'Zen Maru Gothic',sans-serif;font-size:.86rem;line-height:1.5;text-align:center;letter-spacing:.03em}
+body{padding-bottom:38px}
+body>a[href="reservation.html"][style*="position:fixed"],section~a[href="reservation.html"][style*="position:fixed"]{bottom:56px !important}
+@media (max-width:768px){.prep-notice{font-size:.76rem;padding:6px 12px}body{padding-bottom:48px}body>a[href="reservation.html"][style*="position:fixed"]{bottom:64px !important}}
+</style>
+<p class="prep-notice" role="note">開院準備中の仮のページです。掲載内容は確定前で、人物・院内の写真は見本です。</p>
+<!-- ▲開院準備中の表示 -->
+</body>
 </html>
